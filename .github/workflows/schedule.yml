@@ -1,0 +1,21 @@
+name: Scheduled pipeline run
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APP_URL: ${{ secrets.APP_URL }}
+      KEY: ${{ secrets.TRIGGER_API_KEY }}
+    steps:
+      - name: Wake the service
+        run: curl -fsS --retry 10 --retry-delay 15 --retry-all-errors "${APP_URL%/}/health"
+      - name: Run pipeline
+        run: |
+          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 1200 -X POST \
+            -H "X-API-Key: $KEY" "${APP_URL%/}/run")
+          cat out.json
+          test "$code" = 200 || test "$code" = 409
