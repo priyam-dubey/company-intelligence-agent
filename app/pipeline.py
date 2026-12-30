@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app import db, sheets
 from app.config import get_settings
@@ -23,7 +23,7 @@ def process(ws, record: dict):
         "Evidence": "\n".join(verdict["evidence"]),
         "Follow-up Question": verdict["follow_up_question"],
         "Reasoning": verdict["reasoning"],
-        "Last Updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "Last Updated": datetime.now(UTC).isoformat(timespec="seconds"),
     })
 
 
@@ -45,7 +45,7 @@ def run_pipeline() -> dict:
                 sheets.write_result(ws, record, {
                     "Status": "Error",
                     "Reasoning": f"Run failed ({type(exc).__name__}). Set Status to Pending to retry.",
-                    "Last Updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "Last Updated": datetime.now(UTC).isoformat(timespec="seconds"),
                 })
             except Exception:
                 log.exception("Could not mark Error: %s", name)
