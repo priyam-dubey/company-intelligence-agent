@@ -1,4 +1,5 @@
 import logging
+logger = logging.getLogger(__name__)
 import secrets
 import threading
 
@@ -36,7 +37,7 @@ def run():
     try:
         return run_pipeline()
     except Exception as exc:
-        logging.exception("Run failed")
+        logger.exception("Run failed")
         raise HTTPException(500, f"Run failed: {type(exc).__name__}") from exc
     finally:
         run_lock.release()

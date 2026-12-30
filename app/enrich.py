@@ -55,11 +55,11 @@ def scrape_site(website: str) -> dict:
                 for target in (url, urljoin(url + "/", "/about")):
                     try:
                         pages.append(_read(page, target, timeout))
-                    except Exception as exc:
+                    except Exception as exc:    # noqa: BLE001
                         error = error or str(exc)[:300]
             finally:
                 browser.close()
-    except Exception as exc:
+    except Exception as exc:    # noqa: BLE001
         error = str(exc)[:300]
     return {"ok": any(len(x["text"]) >= 200 for x in pages), "error": error, "pages": pages}
 
@@ -74,7 +74,7 @@ def fetch_news(name: str) -> dict:
         items = [{"title": e.get("title", ""), "published": e.get("published", "")}
                  for e in entries]
         return {"ok": bool(items), "error": "", "items": items}
-    except Exception as exc:
+    except Exception as exc:    # noqa: BLE001
         return {"ok": False, "error": str(exc)[:300], "items": []}
 
 
