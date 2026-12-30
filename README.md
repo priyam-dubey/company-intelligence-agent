@@ -5,9 +5,9 @@ An end-to-end automation pipeline that reads target companies from a Google Shee
 Built for the **LH2 AI Labs · Founder's Office — Automation Intern** assignment using 100% free-tier tools.
 
 ## Live Links
-- **App (API & Swagger UI):** `<your-render-url>/docs`
-- **Results JSON:** `<your-render-url>/results`
-- **Google Sheet:** `<your-google-sheet-url>` *(edit access enabled — add a row with Status empty or `Pending`)*
+- **App (API & Swagger UI):** `https://company-intelligence-agent-i1ad.onrender.com/docs`
+- **Results JSON:** `https://company-intelligence-agent-i1ad.onrender.com/results`
+- **Google Sheet:** `https://docs.google.com/spreadsheets/d/1eXJ05z9haH_MvvhOza0U9KPomXZ0OWQivVTrxNmU3zk/edit` *(edit access enabled — add a row with Status empty or `Pending`)*
 
 > **Note for reviewers:** If `TRIGGER_API_KEY` is enabled, use the key shared in my submission email to trigger `POST /run` from `/docs`—or wait for the scheduled GitHub Actions run to pick up your new row automatically.
 
